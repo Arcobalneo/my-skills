@@ -24,6 +24,8 @@ Skill 按三种方式收录。完整规则见 [AGENTS.md](./AGENTS.md)。
 | [migrate-to-rust](https://github.com/google/skills/tree/main/skills/developers/migrate-to-rust) | 把 GitHub 或本地的遗留代码库（C++、Fortran、Java、Python、C、Shell）迁移为高性能、确定性的 100% Safe Rust，并记录遥测、输出报告和交互式 HTML 信息图 | 方式 1 · 直接引用 | [google/skills](https://github.com/google/skills) |
 | [storage-analyzer](https://github.com/KKKKhazix/khazix-skills/tree/main/storage-analyzer) | macOS / Windows / Linux 只读存储分析助手（自动识别系统）。扫描整机磁盘占用，找出占空间大户，把每一项分成 🟢可自动清理 / 🟡需人工判断 / 🔴谨慎清理 三级并给出可执行处置方案，生成排版精美、可折叠、命令可一键复制的交互式 HTML 报告，并可起本地服务在网页上一键删除（移废纸篓/直接删）。扫描全程只读。 | 方式 1 · 直接引用 | [KKKKhazix/khazix-skills](https://github.com/KKKKhazix/khazix-skills) |
 | [neat-freak](https://github.com/KKKKhazix/khazix-skills/tree/main/neat-freak) | 干完活的知识收尾：把项目文档、CLAUDE.md/AGENTS.md 等规则文件、Agent 记忆和会话留下的临时文件，对齐到代码和线上的真实现状，让下一个会话或接手的人读到的是唯一、正确的现役答案。 | 方式 1 · 直接引用 | [KKKKhazix/khazix-skills](https://github.com/KKKKhazix/khazix-skills) |
+| [modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | Google Chrome、Edge、Firefox 与 MDN 团队维护的现代 Web 平台最佳实践检索工具，覆盖原生 UI、现代 CSS 布局与动效、表单、无障碍、性能（CWV）及客户端安全，引导 agent 告别过时前端模式 | 方式 1 · 直接引用 | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) |
+| [bun-hono-react-stack](./bun-hono-react-stack/) | Bun + Hono RPC + Drizzle + React 19 + TanStack + Tailwind v4 全栈 Monorepo 工程规范，覆盖架构边界、端到端类型契约、无端口测试与验证闭环，并在浏览器平台层与 modern-web-guidance 协作 | 方式 3 · 完全自研 | 无 |
 
 ## 使用
 
