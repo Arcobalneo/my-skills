@@ -27,6 +27,7 @@ Skill 按三种方式收录。完整规则见 [AGENTS.md](./AGENTS.md)。
 | [modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | Google Chrome、Edge、Firefox 与 MDN 团队维护的现代 Web 平台最佳实践检索工具，覆盖原生 UI、现代 CSS 布局与动效、表单、无障碍、性能（CWV）及客户端安全，引导 agent 告别过时前端模式 | 方式 1 · 直接引用 | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) |
 | [bun-hono-react-stack](./bun-hono-react-stack/) | Bun + Hono RPC + Drizzle + React 19 + TanStack + Tailwind v4 全栈 Monorepo 工程规范，覆盖架构边界、端到端类型契约、无端口测试与验证闭环，并在浏览器平台层与 modern-web-guidance 协作 | 方式 3 · 完全自研 | 无 |
 | [diagram-design](https://github.com/cathrynlavery/diagram-design/tree/main/skills/diagram-design) | 按品牌视觉体系生成单文件 HTML + 内联 SVG 出版级图表（支持导出 PNG/SVG），涵盖架构图、流程图、时序图、状态机、数据模型、甘特图、桑基图、Wardley Map 等 54 类图表，并支持从 .drawio、Mermaid、.excalidraw 与 PlantUML 导入 | 方式 1 · 直接引用 | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) |
+| [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | 精选真实网站提炼的 DESIGN.md 设计系统文档集合（含设计模式、Token 与视觉规则），放入项目根目录即可供 AI coding agent 直接读取，生成视觉一致的高质量 UI | 方式 1 · 直接引用 | [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) |
 
 ## 使用
 
