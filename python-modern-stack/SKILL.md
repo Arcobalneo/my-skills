@@ -22,8 +22,8 @@ description: uv + Ruff + ty + Pydantic v2 现代 Python 工程规范。新建 Py
 
 - **全托管环境**：所有依赖增删、锁文件同步与命令执行统一通过 `uv` 完成，保持跨平台 `uv.lock` 与虚拟环境隔离；临时 CLI 工具通过 `uvx` 运行。
 - **单一配置源**：所有项目元数据、依赖组与工具配置集中在 `pyproject.toml`，不分散维护 `requirements.txt`、`setup.cfg`、`flake8`/`mypy` 等独立配置文件。
-- **静态检查 + 运行时边界校验分工**：内部函数签名全量使用 Python 3.12+ 原生类型语法并交给 `ty` 静态验证；外部输入（HTTP、JSON、环境变量、LLM 输出）在入口经 `Pydantic v2` 解析为强类型模型，避免未校验的裸 `dict` 在业务层透传。
-- **按 `requires-python` 选用新特性**：先核对 `pyproject.toml` 声明的最低 Python 版本，再决定是否使用 3.12+ `type` 别名或 3.15+ `lazy import` 等版本特性。
+- **静态检查 + 运行时边界校验分工**：内部函数签名全量使用现代原生类型语法并交给 `ty` 静态验证；外部输入（HTTP、JSON、环境变量、LLM 输出）在入口经 `Pydantic v2` 解析为强类型模型，避免未校验的裸 `dict` 在业务层透传。
+- **配置与版本以环境为准**：用 `uv` CLI 生成和更新依赖与脚本元数据，不手写硬编码版本号；选用语言新特性前先读 `pyproject.toml` 的 `requires-python`，以该下限版本为边界。
 
 ## 按分支读取细则
 

@@ -2,98 +2,60 @@
 
 仅在新建 Python 项目、整理 `pyproject.toml`、编写 PEP 723 单文件脚本或生成项目级 `AGENTS.md` 时读取本文件。
 
-## 标准项目初始化
+## 用 `uv` 初始化（不手写样板与版本号）
+
+始终由当前安装的 `uv` 生成 `pyproject.toml`、依赖下限与 `uv.lock`，不在文档或模板里硬编码 Python 或第三方包版本号：
 
 ```bash
-# 初始化应用或包（自动生成 pyproject.toml）
-uv init <project-name> --python 3.13
-
-# 添加运行时依赖与开发依赖（自动更新 pyproject.toml 与 uv.lock）
-uv add pydantic
-uv add --dev ruff ty pytest
+uv init <project-name>               # 需要指定解释器版本时追加 --python <version>
+uv add pydantic                      # 运行时依赖，自动写入最新兼容版本并锁进 uv.lock
+uv add --dev ruff ty pytest          # 开发依赖，写入 PEP 735 [dependency-groups]
 ```
 
-- 指定版本运行或临时切换解释器：`uv run --python 3.13 pytest`，无需预先手工安装系统 Python。
-- 仓库提交 `uv.lock` 以锁定跨平台确定性依赖；团队或 CI 同步环境统一用 `uv sync`。
+- 需要确定性环境同步时运行 `uv sync`；需要临时切换解释器直接运行 `uv run --python <version> <cmd>`。
+- 仓库提交 `uv.lock`；具体命令选项如有疑问直接查 `uv init --help` / `uv add --help`。
 
-## `pyproject.toml` 单一配置源模板
+## `pyproject.toml` 增量工具配置
 
-将项目元数据与工具配置集中在一个文件中：
+保留 `uv init` 与 `uv add` 生成的 `[project]` 与 `[dependency-groups]`，仅按需在文件末尾补充工具段：
 
 ```toml
-[project]
-name = "my-app"
-version = "0.1.0"
-requires-python = ">=3.13"
-dependencies = [
-    "pydantic>=2.10",
-]
-
-[dependency-groups]
-dev = [
-    "pytest>=8.0",
-    "ruff>=0.9",
-    "ty>=1.0",
-]
-
-[tool.ruff]
-line-length = 100
-target-version = "py313"
-
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
-
-[tool.ty.environment]
-python-version = "3.13"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 ```
 
-- `target-version` 与 `[tool.ty.environment].python-version` 与 `requires-python` 下限保持一致，避免生成目标解释器不支持的语法。
+- **版本单一真源**：`Ruff` 与 `ty` 默认从 `[project].requires-python` 推导目标 Python 版本，无需重复写 `target-version` 或 `[tool.ty.environment].python-version`（仅在需要刻意覆盖下限时显式配置）。
+- 其余工具选项保持默认，确有项目定制需求再增量写入 `[tool.ruff]` 或 `[tool.ty]`。
 
 ## PEP 723 单文件脚本
 
-写一次性工具或独立自动化脚本时，使用 PEP 723 内联元数据声明依赖，让任意安装 `uv` 的机器可直接 `uv run script.py` 秒跑，无需创建项目或手工建虚拟环境：
+写独立自动化脚本或一次性工具时，直接用 `uv` 创建并维护 PEP 723 内联依赖块，无需手写头部模板或建虚拟环境：
 
-```python
-# /// script
-# requires-python = ">=3.13"
-# dependencies = [
-#   "httpx>=0.28",
-#   "pydantic>=2.10",
-# ]
-# ///
-
-from pydantic import BaseModel
-
-
-class Health(BaseModel):
-    status: str
-
-
-if __name__ == "__main__":
-    print(Health.model_validate_json('{"status": "ok"}'))
+```bash
+uv init --script <script>.py         # 生成带当前 requires-python 的脚本骨架
+uv add --script <script>.py pydantic # 自动写入并更新内联依赖
+uv run <script>.py                   # 自动在隔离缓存中解析依赖并执行
 ```
-
-也可用 `uv add --script script.py httpx pydantic` 自动写入和更新头部依赖块。
 
 ## 项目级 `AGENTS.md` 模板
 
-在新建 Python 仓库根目录放一份精简 `AGENTS.md`，只记录本仓库独有的命令与约定（不复写本 skill 的通用规则）：
+在新建仓库根目录放一份极简 `AGENTS.md`，只写本仓库独有的约定（Python 版本、依赖与脚本以 `pyproject.toml` 为真源，不重复缓存）：
 
 ```markdown
 # AGENTS.md
 
 遵循 `python-modern-stack` skill（`uv` + `Ruff` + `ty` + `Pydantic v2`）。
 
-## 仓库命令
-- 同步环境：`uv sync`
-- 代码检查：`uv run ruff check --fix . && uv run ruff format .`
-- 类型检查：`uv run ty check`
-- 运行测试：`uv run pytest`
+## 验证命令
+- `uv run ruff check --fix .`
+- `uv run ruff format --check .`
+- `uv run ty check`
+- `uv run pytest`
 
-## 仓库约定
-- 最低 Python 版本：`<3.13>`（与 `pyproject.toml` 一致）
-- 入口模块：`<src/app/main.py>`
+## 仓库特有约定
+- 入口模块：`<src/...>`
+- 额外约束：`<仅记录本仓库独有的非默认约定，无则删除>`
 ```

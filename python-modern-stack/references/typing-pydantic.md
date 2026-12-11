@@ -2,13 +2,13 @@
 
 编写或重构业务逻辑、函数签名、外部数据解析、配置加载或 LLM 结构化输出时读取本文件。
 
-## Python 3.12+ 原生类型语法与 `ty`
+## 现代原生类型语法与 `ty`
 
-所有公开与内部函数的参数、返回值都写明静态类型标注，直接采用现代原生语法（无需从 `typing` 导入历史泛型包装 `List`、`Dict`、`Tuple`、`Set`、`Optional`、`Union`）：
+所有公开与内部函数的参数、返回值都写明静态类型标注，直接采用原生语法（无需从 `typing` 导入历史泛型包装 `List`、`Dict`、`Tuple`、`Set`、`Optional`、`Union`）：
 
 - 内置泛型与联合类型：`list[str]`、`dict[str, int]`、`tuple[str, ...]`、`User | None`
 - 抽象入参优先用 `collections.abc`：`Sequence[str]`、`Mapping[str, Any]`、`Callable[[int], bool]`、`Iterable[Path]`
-- 类型别名与泛型函数（Python 3.12+）：`type JsonValue = str | int | float | bool | None | list[JsonValue] | dict[str, JsonValue]`、`def first[T](items: Sequence[T]) -> T | None:`
+- 类型别名与泛型函数（`requires-python >= 3.12` 时优先使用）：`type JsonValue = str | int | float | bool | None | list[JsonValue] | dict[JsonValue, JsonValue]`、`def first[T](items: Sequence[T]) -> T | None:`
 
 ### 处理 `ty` 与第三方动态黑盒
 
