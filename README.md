@@ -29,6 +29,8 @@ Skill 按三种方式收录。完整规则见 [AGENTS.md](./AGENTS.md)。
 | [diagram-design](https://github.com/cathrynlavery/diagram-design/tree/main/skills/diagram-design) | 按品牌视觉体系生成单文件 HTML + 内联 SVG 出版级图表（支持导出 PNG/SVG），涵盖架构图、流程图、时序图、状态机、数据模型、甘特图、桑基图、Wardley Map 等 54 类图表，并支持从 .drawio、Mermaid、.excalidraw 与 PlantUML 导入 | 方式 1 · 直接引用 | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) |
 | [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | 精选真实网站提炼的 DESIGN.md 设计系统文档集合（含设计模式、Token 与视觉规则），放入项目根目录即可供 AI coding agent 直接读取，生成视觉一致的高质量 UI | 方式 1 · 直接引用 | [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) |
 | [python-modern-stack](./python-modern-stack/) | 约束 agent 遵循 uv + Ruff + ty + Pydantic v2 + pyproject.toml 现代 Python 最新稳定版工程规范与验证闭环 | 方式 3 · 完全自研 | 无 |
+| [impeccable](https://github.com/pbakaus/impeccable) | 面向 AI coding agent 的前端设计词汇与质量防线，提供 24 个定向设计、评审与润色指令（含 `critique`、`audit`、`live` 浏览器实时迭代）及 63 条确定性 AI slop 检测规则 | 方式 1 · 直接引用 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) |
+| [webmcpify](https://github.com/TueJon/webmcpify) | 基于 WebMCP（`document.modelContext`）的 agent skill，自动盘点现有 Web 应用、生成待人工审批的工具清单、接入轻量运行时并在真实 Chrome 中原生验证每个工具的执行结果与 UI 状态 | 方式 1 · 直接引用 | [TueJon/webmcpify](https://github.com/TueJon/webmcpify) |
 
 ## 使用
 
