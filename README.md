@@ -31,6 +31,7 @@ Skill 按三种方式收录。完整规则见 [AGENTS.md](./AGENTS.md)。
 | [python-modern-stack](./python-modern-stack/) | 约束 agent 遵循 uv + Ruff + ty + Pydantic v2 + pyproject.toml 现代 Python 最新稳定版工程规范与验证闭环 | 方式 3 · 完全自研 | 无 |
 | [impeccable](https://github.com/pbakaus/impeccable) | 面向 AI coding agent 的前端设计词汇与质量防线，提供 24 个定向设计、评审与润色指令（含 `critique`、`audit`、`live` 浏览器实时迭代）及 63 条确定性 AI slop 检测规则 | 方式 1 · 直接引用 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) |
 | [webmcpify](https://github.com/TueJon/webmcpify) | 基于 WebMCP（`document.modelContext`）的 agent skill，自动盘点现有 Web 应用、生成待人工审批的工具清单、接入轻量运行时并在真实 Chrome 中原生验证每个工具的执行结果与 UI 状态 | 方式 1 · 直接引用 | [TueJon/webmcpify](https://github.com/TueJon/webmcpify) |
+| [a7s-builder](https://github.com/A7s-AI/a7s-builder/blob/main/START.md) | 面向编程 Agent 的 Cloudflare 原生全栈 AI 产品构建与发布总指南（`START.md`），集成 Workers、D1、R2、Containers、账号体系、三网关支付、多语言营销页、`/mcp` 与 A7s Analytics，支持免 Docker 零费用本地预览并按需部署上线 | 方式 1 · 直接引用 | [A7s-AI/a7s-builder](https://github.com/A7s-AI/a7s-builder) |
 
 ## 使用
 
