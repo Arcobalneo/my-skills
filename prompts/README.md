@@ -8,8 +8,8 @@
 
 超过 50 条或单主题超过 20 条时，按 [AGENTS.md](../AGENTS.md) 拆入 `prompts/topics/<topic>.md`。
 
-## 已收录
+## 前端与 UI
 
 | 名称 | 来源 | 说明 |
 | --- | --- | --- |
-| _暂无条目_ | — | — |
+| [avoid-secondary-labels](./avoid-secondary-labels/) | 参考改造 · zihua（无公开 URL） | 生成或修改 UI 时减少冗余标签与描述，靠布局传达信息层级 |
