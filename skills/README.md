@@ -28,6 +28,7 @@
 | [diagram-design](https://github.com/cathrynlavery/diagram-design/tree/main/skills/diagram-design) | 直接引用 · [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | 生成单文件 HTML + 内联 SVG 出版级图表（54 类），支持导入 draw.io/Mermaid 等 |
 | [show-me](https://github.com/humanlayer/skills/tree/main/plugins/show-me/skills/show-me) | 直接引用 · [humanlayer/skills](https://github.com/humanlayer/skills) | 用简洁图示、代码结构草图和聚焦 HTML 成品帮助理解当前话题 |
 | [answer-me-with-html](https://github.com/QingYunA/answer-me-with-html) | 直接引用 | 用一页 HTML 回答复杂问题（Answer me with HTML） |
+| [pixel-search-zh](https://github.com/nativejie/pixel-search-zh/blob/main/SKILL.md) | 直接引用 · [nativejie/pixel-search-zh](https://github.com/nativejie/pixel-search-zh) | 本地用中文或英文检索 140 万张 CC0 16×16 像素图，导出放大透明底 PNG、道具套图或拼图（需 Node 22.6+） |
 
 ## 写作与科研
 
