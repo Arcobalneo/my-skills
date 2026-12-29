@@ -38,6 +38,7 @@
 | [Humanizer-zh](https://github.com/op7418/Humanizer-zh) | 直接引用 | 编辑中文文章与文档中的空话、重复及模板化表达，保留事实与作者声音 |
 | [writing-guide](https://github.com/zlab-princeton-internal/writing-guide) | 直接引用 | 普林斯顿 Zhuang Liu Lab 学术论文写作规范（中英文），覆盖结构、图表、LaTeX 与投稿检查 |
 | [Supervisor-Skills](https://github.com/HKUSTDial/Supervisor-Skills) | 直接引用 | HKUST DIAL AI 科研副导师指南与 10 个技能合集，覆盖文献调研、写作、润色与评审 |
+| [anti-defensive-writing](./anti-defensive-writing/) | 完全自研 | 论文写作、修改、压缩与实验组织的学术发布会原则，防止防御性写作（含中英文） |
 
 ## 环境与工作流
 
