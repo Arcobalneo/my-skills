@@ -13,3 +13,9 @@
 | 名称 | 来源 | 说明 |
 | --- | --- | --- |
 | [avoid-secondary-labels](./avoid-secondary-labels/) | 参考改造 · zihua（无公开 URL） | 生成或修改 UI 时减少冗余标签与描述，靠布局传达信息层级 |
+
+## 开发协作
+
+| 名称 | 来源 | 说明 |
+| --- | --- | --- |
+| [record-taste-decisions](./record-taste-decisions/) | 参考改造 · [@trq212](https://x.com/trq212/status/2136923689232855137) | 开发功能时记录提示词未涵盖的品味与设计决策，收尾列出各项备选方案 |
